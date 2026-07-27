@@ -46,7 +46,7 @@
   .part-card:hover .pc-arrow{background:var(--naranjo);color:#fff;transform:translateX(4px);}
   .part-card .pc-icon{transition:transform .22s ease;}
   .part-card:hover .pc-icon{transform:translateY(-3px) rotate(-6deg);}
-  .part-card .pc-cta{display:inline-flex;align-items:center;gap:9px;margin-top:auto;}
+  .part-card .pc-cta{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:14px;}
   .part-card .pc-ctatext{font-weight:700;font-size:14px;color:var(--gris-700);opacity:0;transform:translateX(-6px);transition:opacity .22s ease,transform .22s ease;}
   .part-card:hover .pc-ctatext{opacity:1;transform:none;}
   .pc-arrow{transition:all .22s ease;}
@@ -94,7 +94,7 @@
       <div class="nav-links" style="display:flex;align-items:center;gap:28px;margin:0 auto;">
         <a class="navlink" href="#actividades">Actividades</a>
         <a class="navlink" href="#voluntariado">Voluntariado</a>
-        <a class="navlink" href="#que-es">¿Qué es el PS?</a>
+        <a class="navlink" href="#que-es">¿Qué es el Patrimonio Social?</a>
         <a class="navlink" href="#ediciones">Ediciones</a>
         <a class="navlink" href="#noticias">Noticias</a>
       </div>
@@ -111,46 +111,32 @@
   <section style="position:relative;overflow:hidden;background:#e9c7e0;">
     <img src="uploads/dps_banner_2560x1080_010726.jpg" alt="Ilustración del Día del Patrimonio Social" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 42%,rgba(255,250,244,.94) 0%,rgba(255,249,243,.82) 45%,rgba(255,247,238,.35) 70%,rgba(255,247,238,0) 100%);"></div>
-    <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;padding:104px 40px 150px;text-align:center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 52%,rgba(255,252,248,.72) 74%,rgba(255,255,255,.96) 92%,#fff 100%);"></div>
+    <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;padding:96px 40px 130px;text-align:center;">
       <div class="reveal" style="display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.02em;font-weight:600;color:var(--naranjo);background:var(--naranjo-100);padding:8px 16px;border-radius:999px;margin-bottom:26px;">
         <span style="width:7px;height:7px;border-radius:50%;background:var(--naranjo);"></span>Día del Patrimonio Social · Chile 2026
       </div>
       <h1 class="hero-h1 reveal" style="font-weight:800;font-size:62px;line-height:1.03;letter-spacing:-.02em;margin:0 auto;max-width:17ch;">Miles de personas ya son parte de este <span style="color:var(--naranjo);">movimiento solidario</span></h1>
       <p class="reveal" style="font-size:18px;line-height:1.6;max-width:50ch;margin:24px auto 0;color:var(--gris-700);">Participa como voluntario, visita actividades solidarias o comparte la tuya.</p>
-      <div class="reveal" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px;">
-        <a href="#voluntariado" class="btn btn-primary">Quiero participar</a>
-        <a href="#actividades" class="btn btn-outline" style="background:rgba(255,255,255,.8);backdrop-filter:blur(4px);">Conoce las actividades</a>
-      </div>
-    </div>
-    <div style="position:absolute;z-index:3;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:18px;flex-wrap:wrap;justify-content:center;">
-      <div class="hero-kpi" style="background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 20px 44px -16px rgba(0,0,0,.3);animation:floaty 6s ease-in-out infinite;display:flex;align-items:center;gap:13px;">
-        <span style="width:42px;height:42px;border-radius:12px;background:var(--turquesa);display:grid;place-items:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></span>
-        <span><span class="count" style="display:block;font-weight:800;font-size:22px;line-height:1;">+50.000</span><span style="font-size:12.5px;color:var(--gris);">personas participando</span></span>
-      </div>
-      <div class="hero-kpi" style="background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 20px 44px -16px rgba(0,0,0,.3);animation:floaty 6s ease-in-out infinite .8s;display:flex;align-items:center;gap:13px;">
-        <span style="width:42px;height:42px;border-radius:12px;background:var(--rosa);display:grid;place-items:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></span>
-        <span><span class="count" style="display:block;font-weight:800;font-size:22px;line-height:1;">500</span><span style="font-size:12.5px;color:var(--gris);">actividades</span></span>
+      <div class="reveal" style="margin-top:38px;">
+        <h2 style="font-weight:600;font-size:23px;margin:0;letter-spacing:-.01em;color:var(--naranjo);">¿Cómo quieres participar hoy?</h2>
       </div>
     </div>
   </section>
 
   <!-- ══ PARTICIPAR ══ -->
-  <section id="voluntariado" style="max-width: 1180px; margin: 0 auto; padding: 88px 40px 92px;">
-    <div class="reveal" style="text-align:center;margin-bottom:44px;">
-      <h2 style="font-weight:800;font-size:36px;margin:0;letter-spacing:-.01em;">¿Cómo quieres participar hoy?</h2>
-      <p style="font-size:16px;line-height:1.5;margin:12px auto 0;max-width:46ch;color:var(--gris);">Hay muchas formas de sumarte. Elige la tuya y da el primer paso.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;align-items:stretch;">
+  <section id="voluntariado" style="position:relative;z-index:4;max-width:1180px;margin:-96px auto 0;padding:0 40px 88px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:stretch;">
       <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
-        <a href="{{ w.href }}" class="part-card reveal" style="position:relative;overflow:hidden;background:#fff;border:1px solid #eef0f1;border-top:4px solid {{ w.color }};border-radius:20px;padding:26px 24px 22px;display:flex;flex-direction:column;height:100%;min-height:210px;box-shadow:0 10px 30px -22px rgba(0,0,0,.2);">
-          <span aria-hidden="true" style="position:absolute;top:14px;right:20px;font-weight:800;font-size:52px;line-height:1;color:{{ w.color }};opacity:.1;">{{ w.step }}</span>
-          <span class="pc-icon" style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:18px;background:{{ w.color }};" data-icon="{{ w.icon }}"></span>
-          <h3 style="font-weight:700;font-size:19px;margin:0 0 8px;letter-spacing:-.01em;">{{ w.title }}</h3>
-          <p style="font-size:14px;line-height:1.5;margin:0;color:var(--gris);">{{ w.desc }}</p>
-          <sc-if value="{{ w.note }}" hint-placeholder-val="{{ true }}"><p style="font-size:12.5px;font-style:italic;line-height:1.5;margin:10px 0 0;color:#9a9ca0;">{{ w.note }}</p></sc-if>
+        <a href="{{ w.href }}" class="part-card reveal" style="position:relative;overflow:hidden;background:#fff;border:1px solid #eef0f1;border-top:4px solid {{ w.color }};border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;height:100%;box-shadow:0 22px 44px -26px rgba(0,0,0,.34);">
+          <span aria-hidden="true" style="position:absolute;top:12px;right:16px;font-weight:800;font-size:44px;line-height:1;color:{{ w.color }};opacity:.1;">{{ w.step }}</span>
+          <span class="pc-icon" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:12px;background:{{ w.color }};" data-icon="{{ w.icon }}"></span>
+          <h3 style="font-weight:700;font-size:17px;margin:0 0 5px;letter-spacing:-.01em;">{{ w.title }}</h3>
+          <p style="font-size:13.5px;line-height:1.4;margin:0;color:var(--gris);">{{ w.desc }}</p>
+          <sc-if value="{{ w.note }}" hint-placeholder-val="{{ true }}"><p style="font-size:12.5px;font-style:italic;line-height:1.4;margin:8px 0 0;color:#9a9ca0;">{{ w.note }}</p></sc-if>
           <span class="pc-cta">
-            <span class="pc-arrow" style="width:40px;height:40px;border-radius:999px;background:var(--naranjo-100);color:var(--naranjo);display:grid;place-items:center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="pc-arrow" style="width:34px;height:34px;border-radius:999px;background:var(--naranjo-100);color:var(--naranjo);display:grid;place-items:center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </span>
             <span class="pc-ctatext">{{ w.cta }}</span>
           </span>
@@ -161,6 +147,7 @@
 
   <!-- ══ META / PROGRESO ══ -->
   <section style="background:linear-gradient(145deg,#fff7ef 0%,#fdeede 55%,#fbe6ce 100%);color:var(--ink);position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:180px;background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 100%);z-index:1;"></div>
     <div style="position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:rgba(229,114,0,.06);"></div>
     <div style="position:absolute;bottom:-140px;left:-90px;width:320px;height:320px;border-radius:50%;background:rgba(229,114,0,.05);"></div>
     <div class="reveal" style="max-width:720px;margin:0 auto;padding:76px 40px;text-align:center;position:relative;z-index:2;">
@@ -368,6 +355,7 @@
         <div style="display:flex;gap:14px;">
           <a href="#ig" class="icon-btn" aria-label="Instagram" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
           <a href="#in" class="icon-btn" aria-label="LinkedIn" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          <a href="#yt" class="icon-btn" aria-label="YouTube" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a>
         </div>
       </div>
     </div>
