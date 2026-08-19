@@ -147,7 +147,6 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:stretch;">
       <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
         <a href="{{ w.href }}" class="part-card reveal" style="position:relative;overflow:hidden;background:#fff;border:1px solid #eef0f1;border-top:4px solid {{ w.color }};border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;height:100%;box-shadow:0 22px 44px -26px rgba(0,0,0,.34);">
-          <span aria-hidden="true" style="position:absolute;top:12px;right:16px;font-weight:800;font-size:44px;line-height:1;color:{{ w.color }};opacity:.1;">{{ w.step }}</span>
           <img class="pc-icon" src="{{ w.mask }}" alt="" aria-hidden="true" style="position:relative;z-index:1;height:78px;width:auto;max-width:96px;object-fit:contain;object-position:left bottom;align-self:flex-start;margin-bottom:12px;">
           <h3 style="position:relative;z-index:1;font-weight:700;font-size:17px;margin:0 0 5px;letter-spacing:-.01em;">{{ w.title }}</h3>
           <p style="position:relative;z-index:1;font-size:13.5px;line-height:1.4;margin:0;color:var(--gris);max-width:88%;">{{ w.desc }}</p>
@@ -460,7 +459,7 @@ class Component extends DCLogic {
     };
     return {
       ways: [
-        { href:"#voluntario", step:"01", cta:"Inscríbete", color:"var(--naranjo)", icon:"user", mask:"uploads/tarjeta_01-crop.png", art:"uploads/dps_elementos_1080x1080_010726_limpieza.png", title:"Quiero ser voluntario", desc:"Encuentra actividades solidarias cerca de ti e inscríbete para ser voluntario.", note:"" },
+        // oculta por ahora: { href:"#voluntario", cta:"Inscríbete", color:"var(--naranjo)", icon:"user", mask:"uploads/tarjeta_01-crop.png", art:"uploads/dps_elementos_1080x1080_010726_limpieza.png", title:"Quiero ser voluntario", desc:"Encuentra actividades solidarias cerca de ti e inscríbete para ser voluntario.", note:"" },
         { href:"#panorama", step:"02", cta:"Explora panoramas", color:"var(--teal)", icon:"cal", mask:"uploads/tarjeta_02-crop.png", art:"uploads/dps_elementos_1080x1080_010726_bicicletada.png", title:"Quiero ir a un panorama solidario", desc:"Conoce actividades solidarias cerca de ti para visitar y participar.", note:"" },
         { href:"#publica", step:"03", cta:"Publica tu actividad", color:"var(--rosa)", icon:"plus", mask:"uploads/tarjeta_03-crop.png", art:"uploads/dps_elementos_1080x1080_010726_ronda.png", title:"Quiero organizar actividades", desc:"Si eres organización o empresa, publica una actividad para que otras personas puedan conocerla o sumarse.", note:"¡También puedes convocar participantes si es abierta al público!" },
       ],
