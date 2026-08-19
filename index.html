@@ -58,8 +58,8 @@
   .act-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px -22px rgba(0,0,0,.25);}
   .act-card:hover .act-img{transform:scale(1.05);}
   .act-img{transition:transform .5s ease;}
-  .logo-chip{transition:transform .2s ease,filter .2s ease;filter:grayscale(1);opacity:.75;}
-  .logo-chip:hover{transform:scale(1.05);filter:grayscale(0);opacity:1;}
+  .logo-chip{transition:transform .2s ease;}
+  .logo-chip:hover{transform:scale(1.05);}
   @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
   @keyframes grow{from{width:0}}
   .barfill{animation-duration:2.4s !important;}
@@ -126,7 +126,7 @@
   </header>
 
   <!-- ══ HERO ══ -->
-  <section style="position:relative;overflow:hidden;background:#e9c7e0;">
+  <section id="top" style="position:relative;overflow:hidden;background:#e9c7e0;">
     <img src="uploads/dps_banner_2560x1080_010726.jpg" alt="Ilustración del Día del Patrimonio Social" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
     <div style="position:absolute;left:0;right:0;bottom:0;height:280px;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.92) 78%,#fff 100%);z-index:1;"></div>
     <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;padding:72px 40px 210px;text-align:center;">
@@ -135,9 +135,9 @@
       </div>
       <h1 class="hero-h1 reveal hero-glow" style="font-weight:800;font-size:62px;line-height:1.03;letter-spacing:-.02em;margin:0 auto;max-width:17ch;">Miles de personas ya son parte de este <span style="color:var(--naranjo);">movimiento solidario</span></h1>
       <p class="reveal hero-glow" style="display:inline-block;font-size:18px;line-height:1.6;max-width:50ch;margin:24px auto 0;color:var(--gris-700);background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:14px;padding:12px 22px;backdrop-filter:blur(6px);">Participa como voluntario, visita actividades solidarias o comparte la tuya.</p>
-      <div style="position:relative;width:360px;max-width:100%;margin:22px auto 0;">
+      <div style="position:relative;width:470px;max-width:100%;margin:22px auto 0;">
         <img src="uploads/logo-corazon-15f12e4a.png" alt="Día del Patrimonio Social — dar está en nuestra naturaleza" style="display:block;width:100%;height:auto;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22)) drop-shadow(0 4px 10px rgba(0,0,0,.12));">
-        <a href="#voluntariado" style="position:absolute;left:50%;bottom:52px;transform:translateX(-50%);white-space:nowrap;background:var(--naranjo);color:#fff;font-weight:700;font-size:15px;padding:11px 24px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(229,114,0,.85);">¿Cómo quieres participar hoy?</a>
+        <a href="#voluntariado" style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);white-space:nowrap;background:var(--naranjo);color:#fff;font-weight:700;font-size:17px;padding:13px 30px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(229,114,0,.85);">¿Cómo quieres participar hoy?</a>
       </div>
     </div>
   </section>
@@ -249,7 +249,7 @@
   <section id="que-es" style="background:linear-gradient(160deg,rgba(92,184,178,.14) 0%,rgba(92,184,178,.07) 100%);">
     <div style="max-width:1180px;margin:0 auto;padding:92px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:60px;align-items:center;">
       <div class="reveal">
-        <h2 style="font-weight:800;font-size:38px;margin:0 0 22px;letter-spacing:-.01em;">¿Qué es el <span style="color:var(--teal);">Patrimonio Social</span>?</h2>
+        <h2 style="font-weight:800;font-size:38px;margin:0 0 22px;letter-spacing:-.01em;">¿Qué es el <span style="color:var(--naranjo);">Patrimonio Social</span>?</h2>
         <p style="font-size:16px;line-height:1.65;margin:0 0 16px;color:var(--gris-700);">Es todo aquello que construimos cuando nos unimos para cuidar, compartir y colaborar con otras personas.</p>
         <p style="font-size:16px;line-height:1.65;margin:0 0 20px;color:var(--gris-700);">Es un patrimonio vivo que se fortalece con cada acción solidaria y que nos pertenece a todas y todos.</p>
         <p style="font-size:19px;line-height:1.4;margin:0 0 26px;font-weight:700;color:var(--ink);">Nuestro mayor Patrimonio Social es la solidaridad.</p>
@@ -285,12 +285,13 @@
       <h2 style="font-weight:800;font-size:34px;line-height:1.12;margin:0 0 20px;letter-spacing:-.01em;">Un movimiento para celebrar y fortalecer la solidaridad</h2>
       <p style="font-size:16px;line-height:1.65;margin:0 0 18px;color:var(--gris-700);">Celebramos este día porque creemos en la fuerza de lo que construimos cuando actuamos juntos. El Día del Patrimonio Social invita a organizaciones, empresas, comunidades y personas a realizar acciones concretas que generen bienestar colectivo y motiven a otros a sumarse. ¡Todas y todos tenemos algo que aportar!</p>
       <p style="font-size:19px;line-height:1.4;margin:0;font-weight:700;color:var(--ink);">Dar está en nuestra naturaleza.</p>
-      <img src="uploads/por_que_celebramos-crop.png" alt="" aria-hidden="true" style="display:block;width:260px;height:auto;margin:22px 0 -30px auto;">
+      <img src="uploads/por_que_celebramos-crop.png" alt="" aria-hidden="true" style="display:block;width:380px;height:auto;margin:22px 0 -30px auto;">
     </div>
   </section>
 
   <!-- ══ VOCES DEL MOVIMIENTO ══ -->
   <section id="noticias" style="background:var(--bg-warm);position:relative;overflow:hidden;">
+    <img class="linework" src="uploads/manos.png" alt="" aria-hidden="true">
     <div style="max-width:1180px;margin:0 auto;padding:88px 40px;text-align:center;position:relative;z-index:2;">
       <div class="reveal" style="display:flex;align-items:center;gap:28px;text-align:left;margin-bottom:40px;">
         <img src="uploads/voces-crop.png" alt="" aria-hidden="true" style="flex:none;width:112px;height:auto;">
@@ -308,8 +309,13 @@
               <span style="font-family:Georgia,serif;font-size:72px;line-height:.4;color:var(--naranjo-100);position:absolute;top:44px;right:44px;">”</span>
               <blockquote style="font-size:17px;line-height:1.65;margin:0;color:var(--gris-700);position:relative;">{{ q.text }}</blockquote>
               <figcaption style="margin-top:auto;display:flex;align-items:center;gap:14px;">
-                <span style="flex:none;width:66px;height:66px;border-radius:999px;background:#fff;border:1px solid #e4e6e8;box-shadow:0 2px 8px -4px rgba(0,0,0,.12);display:grid;place-items:center;overflow:hidden;">
-                  <img src="{{ q.logo }}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;transform:scale(1.4);">
+                <span style="flex:none;width:96px;height:96px;border-radius:999px;background:#fff;padding:11px;box-sizing:border-box;border:1px solid #e4e6e8;box-shadow:0 2px 10px -4px rgba(0,0,0,.14);display:grid;place-items:center;overflow:hidden;">
+                  <sc-if value="{{ q.bleed }}" hint-placeholder-val="{{ false }}">
+                    <img src="{{ q.logo }}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;transform:scale(2.15);">
+                  </sc-if>
+                  <sc-if value="{{ q.plain }}" hint-placeholder-val="{{ true }}">
+                    <img src="{{ q.logo }}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;">
+                  </sc-if>
                 </span>
                 <span>
                   <span style="display:block;font-weight:700;font-size:15.5px;color:{{ q.color }};">{{ q.name }}</span>
@@ -327,7 +333,9 @@
   </section>
 
   <!-- ══ CIFRAS ══ -->
-  <section id="ediciones" style="max-width:1040px;margin:0 auto;padding:92px 40px 84px;text-align:center;">
+  <section id="ediciones" style="position:relative;background:url('uploads/fondo%2002.png') center/cover no-repeat;">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.7) 42%,rgba(255,255,255,.9) 100%);"></div>
+    <div style="position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:92px 40px 84px;text-align:center;">
     <h2 class="reveal" style="font-weight:800;font-size:38px;line-height:1.12;margin:0 auto;max-width:22ch;letter-spacing:-.01em;">Chile está construyendo su Patrimonio Social y lo celebra desde 2024</h2>
     <p class="reveal" style="font-size:15px;margin:18px 0 48px;color:var(--gris);">Ya somos:</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;">
@@ -337,25 +345,36 @@
           <div style="font-size:13px;letter-spacing:.02em;font-weight:600;margin-top:12px;color:var(--gris);">{{ s.label }}</div>
         </div>
       </sc-for>
+      </div>
     </div>
   </section>
 
   <!-- ══ INICIATIVA DE ══ -->
   <section class="reveal" style="max-width: 900px; margin: 0 auto; padding: 20px 40px 72px; text-align: center; width: 898px; height: 231px">
-    <p style="font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0 auto 34px;max-width:22ch;color:var(--ink);">El Día del Patrimonio Social es una iniciativa de</p>
+    <p style="font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0 auto 34px;max-width:22ch;color:var(--ink);">El <span style="color:var(--naranjo);">Día del Patrimonio Social</span> es una iniciativa de:</p>
     <div style="display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;">
-      <img src="uploads/logo-cos.png" alt="Comunidad de Organizaciones Solidarias" style="height:94px;width:auto;object-fit:contain;">
+      <img src="uploads/logo-cos.png" alt="Comunidad de Organizaciones Solidarias" style="height:156px;width:auto;object-fit:contain;">
     </div>
     <p style="font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:30px 0 0;color:var(--ink);">y sus organizaciones socias</p>
   </section>
 
   <!-- ══ AUSPICIADORES ══ -->
   <section class="reveal" style="max-width:1040px;margin:0 auto;padding:30px 40px 76px;text-align:center;">
-    <div style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--gris);margin-bottom:38px;">Auspiciadores y media partners</div>
+    <div style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--gris);margin-bottom:38px;"></div>
     <div style="display:flex;flex-direction:column;gap:34px;">
       <sc-for list="{{ partnerGroups }}" as="g" hint-placeholder-count="3">
         <div>
           <div style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--naranjo);margin-bottom:16px;">{{ g.label }}</div>
+          <sc-if value="{{ g.big }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px;">
+              <sc-for list="{{ g.logos }}" as="lg" hint-placeholder-count="2">
+                <div class="logo-chip" style="display:grid;place-items:center;height:124px;padding:0 44px;background:#fff;border:1px solid #eef0f1;border-radius:16px;box-shadow:0 6px 18px -14px rgba(0,0,0,.25);">
+                  <img src="{{ lg.src }}" alt="{{ lg.name }}" style="max-height:76px;max-width:300px;width:auto;object-fit:contain;">
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ g.small }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;">
             <sc-for list="{{ g.logos }}" as="lg" hint-placeholder-count="2">
               <div class="logo-chip" style="display:grid;place-items:center;height:76px;padding:0 26px;background:#fff;border:1px solid #eef0f1;border-radius:14px;box-shadow:0 6px 18px -14px rgba(0,0,0,.25);">
@@ -368,6 +387,7 @@
               </div>
             </sc-for>
           </div>
+          </sc-if>
         </div>
       </sc-for>
     </div>
@@ -394,20 +414,34 @@
     </div>
   </section>
 
+  <!-- ══ FRANJA FINAL ══ -->
+  <section style="position:relative;background:url('uploads/fondo%2003.png') center/cover no-repeat;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.1) 45%,rgba(255,255,255,.4) 100%);"></div>
+    <div class="reveal" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:40px 40px 44px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;">
+      <img src="uploads/DIA-DEL-PATRIMONIO-FOOTER.png" alt="Día del Patrimonio Social — 4 y 5 de diciembre" style="display:block;width:420px;max-width:100%;height:auto;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 16px 28px rgba(0,0,0,.16));">
+    </div>
+  </section>
+
   <!-- ══ FOOTER ══ -->
-  <footer style="background:var(--gris-700);color:rgba(255,255,255,.8);">
+  <footer style="background:#fff;color:var(--gris-700);border-top:1px solid #eef0f1;">
     <div style="max-width:1180px;margin:0 auto;padding:30px 40px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
-      <span style="flex:none;display:inline-flex;background:#fff;border-radius:10px;padding:10px 14px;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:46px;width:auto;object-fit:contain;"></span>
+      <span style="flex:none;display:inline-flex;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:52px;width:auto;object-fit:contain;"></span>
       <a href="#privacidad" style="font-size:14px;">Política de privacidad</a>
       <div style="display:flex;align-items:center;gap:24px;margin-left:auto;flex-wrap:wrap;">
         <a href="#mail" style="font-size:14px;">diadelpatrimoniosocial@comunidad-org.cl</a>
         <a href="#ig" style="font-size:14px;">@diadelpatrimoniosocial</a>
         <div style="display:flex;gap:14px;">
-          <a href="#ig" class="icon-btn" aria-label="Instagram" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
-          <a href="#in" class="icon-btn" aria-label="LinkedIn" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-          <a href="#yt" class="icon-btn" aria-label="YouTube" style="width:40px;height:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a>
+          <a href="#ig" class="icon-btn" aria-label="Instagram" style="width:40px;height:40px;background:var(--naranjo-100);border-color:#eef0f1;color:var(--naranjo-600);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+          <a href="#in" class="icon-btn" aria-label="LinkedIn" style="width:40px;height:40px;background:var(--naranjo-100);border-color:#eef0f1;color:var(--naranjo-600);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          <a href="#yt" class="icon-btn" aria-label="YouTube" style="width:40px;height:40px;background:var(--naranjo-100);border-color:#eef0f1;color:var(--naranjo-600);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a>
         </div>
       </div>
+    </div>
+    <div style="max-width:1180px;margin:0 auto;padding:0 40px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #f2f3f4;padding-top:20px;">
+      <span style="font-size:13px;color:var(--gris);">Ilustraciones por Gabriel Ebensperger</span>
+      <a href="#top" style="display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--naranjo-600);">Volver arriba
+        <span style="display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--naranjo);color:#fff;box-shadow:0 10px 22px -12px rgba(229,114,0,.85);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg></span>
+      </a>
     </div>
   </footer>
 
@@ -436,9 +470,9 @@ class Component extends DCLogic {
         { region:"Formación y oficios", date:"Sáb 2 ago", comuna:"Concepción", modo:"Presencial", tags:["Educación","Para jóvenes","Presencial"], img:"uploads/social-quest-game.jpg", tagbg:"#fbe4ec", tagfg:"var(--rosa)", title:"Taller de oficios para jóvenes", desc:"Comparte tu experiencia y ayuda a jóvenes a dar sus primeros pasos en un oficio." },
       ],
       quotes: [
-        { color:"var(--naranjo)", logo:"uploads/logo-cos-color.png", text:"Solos no podemos. Desde lo que tú sabes, desde lo que tú eres, desde lo que tú puedes destinar, podemos construir una sociedad más justa y equitativa. ¡Súmate!", name:"Claudia Castañeda", role:"Fundación Trascender" },
-        { color:"var(--turquesa)", logo:"uploads/logo-cos-color.png", text:"El patrimonio social de Chile también se construye a través de las personas que deciden involucrarse y aportar a sus comunidades. El voluntariado refleja ese compromiso y demuestra que las acciones concretas pueden generar un impacto que perdura en el tiempo.", name:"Jessica Rivas", role:"Scotiabank" },
-        { color:"var(--rosa)", logo:"uploads/Tarjeta_01-20fb4d48.png", text:"Qué dicha ser parte de estos momentos que marcan el alma y el corazón 🫶 Qué bella labor la que hacen día a día desde el corazón y con la gracia de ayudar al prójimo. Feliz de ser parte.", name:"Marleyn Torrealba", role:"Participante" },
+        { color:"var(--naranjo)", logo:"uploads/logo-cos-color.png", plain:true, text:"Solos no podemos. Desde lo que tú sabes, desde lo que tú eres, desde lo que tú puedes destinar, podemos construir una sociedad más justa y equitativa. ¡Súmate!", name:"Claudia Castañeda", role:"Fundación Trascender" },
+        { color:"var(--turquesa)", logo:"uploads/logo-scotiabank-red.svg", plain:true, text:"El patrimonio social de Chile también se construye a través de las personas que deciden involucrarse y aportar a sus comunidades. El voluntariado refleja ese compromiso y demuestra que las acciones concretas pueden generar un impacto que perdura en el tiempo.", name:"Jessica Rivas", role:"Scotiabank" },
+        { color:"var(--rosa)", logo:"uploads/Tarjeta_01-20fb4d48.png", bleed:true, text:"Qué dicha ser parte de estos momentos que marcan el alma y el corazón 🫶 Qué bella labor la que hacen día a día desde el corazón y con la gracia de ayudar al prójimo. Feliz de ser parte.", name:"Marleyn Torrealba", role:"Participante" },
       ],
       stats: [
         { num:"200+", label:"Organizaciones e instituciones participantes", color:"var(--naranjo)" },
@@ -447,15 +481,15 @@ class Component extends DCLogic {
         { num:"500", label:"Actividades", color:"var(--turquesa)" },
       ],
       partnerGroups: [
-        { label:"Auspician", logos:[
+        { label:"Auspician", big:true, logos:[
           { name:"Scotiabank", src:"uploads/logo-scotiabank-red.svg", text:"" },
-          { name:"Sodimac", src:"uploads/1s4dlveilqb5s1f0gk03om7e38.png", text:"" },
+          { name:"Sodimac", src:"uploads/Sodimac%20horizontalalta.jpg", text:"" },
         ]},
-        { label:"Participan", logos:[
+        { label:"Participan", small:true, logos:[
           { name:"Reale Seguros", src:"uploads/logoreale.png", text:"" },
-          { name:"Anglo American", src:"uploads/anglo-american-plc-mining-quellaveco-mine-company-america-c7848efda1f055bf37af0cf547704cd3.png", text:"" },
+          { name:"Anglo American", src:"uploads/anglo-american-color.svg", text:"" },
         ]},
-        { label:"Colaboran", logos:[
+        { label:"Colaboran", small:true, logos:[
           { name:"La Araucana", src:"uploads/PHOTO-2025-07-15-16-52-34-26218c16.jpg", text:"" },
           { name:"Mundo", src:"uploads/logo-mundo.svg", text:"" },
         ]},
