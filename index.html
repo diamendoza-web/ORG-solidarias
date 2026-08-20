@@ -111,13 +111,13 @@
       </div>
       <div class="nav-links" style="display:flex;align-items:center;gap:24px;margin:0 auto;flex:0 1 auto;min-width:0;">
         <a class="navlink" href="#actividades">Actividades</a>
-        <a class="navlink" href="#voluntariado">Voluntariado</a>
+        <a class="navlink" href="Publicar%20actividad.dc.html">Voluntariado</a>
         <a class="navlink" href="#que-es">¿Qué es el Patrimonio Social?</a>
         <a class="navlink" href="#ediciones">Ediciones</a>
         <a class="navlink" href="#noticias">Noticias</a>
       </div>
       <div style="flex:none;display:flex;align-items:center;gap:12px;margin-left:auto;">
-        <a href="#publica" class="btn btn-primary">Publica tu actividad</a>
+        <a href="Publicar%20actividad.dc.html" class="btn btn-primary">Publica tu actividad</a>
         <a href="#instagram" class="icon-btn" aria-label="Instagram">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
         </a>
@@ -143,7 +143,7 @@
   </section>
 
   <!-- ══ PARTICIPAR ══ -->
-  <section id="voluntariado" style="position:relative;z-index:4;max-width:1180px;margin:-96px auto 0;padding:0 40px 88px;">
+  <section id="voluntariado" style="scroll-margin-top:180px;position:relative;z-index:4;max-width:1180px;margin:-96px auto 0;padding:0 40px 88px;">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:stretch;">
       <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
         <a href="{{ w.href }}" class="part-card reveal" style="position:relative;overflow:hidden;background:#fff;border:1px solid #eef0f1;border-top:4px solid {{ w.color }};border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;height:100%;box-shadow:0 22px 44px -26px rgba(0,0,0,.34);">
@@ -196,7 +196,7 @@
   </section>
 
   <!-- ══ ACTIVIDADES DESTACADAS ══ -->
-  <section id="actividades" style="max-width:1180px;margin:0 auto;padding:88px 40px 92px;">
+  <section id="actividades" style="scroll-margin-top:90px;max-width:1180px;margin:0 auto;padding:88px 40px 92px;">
     <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;">
       <div style="display:flex;align-items:flex-start;gap:22px;max-width:700px;">
         <img src="uploads/Actividades_destacadas.png" alt="" aria-hidden="true" style="flex:none;width:210px;height:auto;margin-top:2px;">
@@ -245,7 +245,7 @@
   </section>
 
   <!-- ══ QUÉ ES EL PATRIMONIO SOCIAL ══ -->
-  <section id="que-es" style="background:linear-gradient(160deg,rgba(92,184,178,.14) 0%,rgba(92,184,178,.07) 100%);">
+  <section id="que-es" style="scroll-margin-top:90px;background:linear-gradient(160deg,rgba(92,184,178,.14) 0%,rgba(92,184,178,.07) 100%);">
     <div style="max-width:1180px;margin:0 auto;padding:92px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:60px;align-items:center;">
       <div class="reveal">
         <h2 style="font-weight:800;font-size:38px;margin:0 0 22px;letter-spacing:-.01em;">¿Qué es el <span style="color:var(--naranjo);">Patrimonio Social</span>?</h2>
@@ -424,7 +424,7 @@
   <!-- ══ FOOTER ══ -->
   <footer style="background:#fff;color:var(--gris-700);border-top:1px solid #eef0f1;">
     <div style="max-width:1180px;margin:0 auto;padding:30px 40px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
-      <span style="flex:none;display:inline-flex;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:52px;width:auto;object-fit:contain;"></span>
+      <span style="flex:none;display:inline-flex;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:68px;width:auto;object-fit:contain;"></span>
       <a href="#privacidad" style="font-size:14px;">Política de privacidad</a>
       <div style="display:flex;align-items:center;gap:24px;margin-left:auto;flex-wrap:wrap;">
         <a href="#mail" style="font-size:14px;">diadelpatrimoniosocial@comunidad-org.cl</a>
@@ -461,7 +461,7 @@ class Component extends DCLogic {
       ways: [
         // oculta por ahora: { href:"#voluntario", cta:"Inscríbete", color:"var(--naranjo)", icon:"user", mask:"uploads/tarjeta_01-crop.png", art:"uploads/dps_elementos_1080x1080_010726_limpieza.png", title:"Quiero ser voluntario", desc:"Encuentra actividades solidarias cerca de ti e inscríbete para ser voluntario.", note:"" },
         { href:"#panorama", step:"02", cta:"Explora panoramas", color:"var(--teal)", icon:"cal", mask:"uploads/tarjeta_02-crop.png", art:"uploads/dps_elementos_1080x1080_010726_bicicletada.png", title:"Quiero ir a un panorama solidario", desc:"Conoce actividades solidarias cerca de ti para visitar y participar.", note:"" },
-        { href:"#publica", step:"03", cta:"Publica tu actividad", color:"var(--rosa)", icon:"plus", mask:"uploads/tarjeta_03-crop.png", art:"uploads/dps_elementos_1080x1080_010726_ronda.png", title:"Quiero organizar actividades", desc:"Si eres organización o empresa, publica una actividad para que otras personas puedan conocerla o sumarse.", note:"¡También puedes convocar participantes si es abierta al público!" },
+        { href:"Publicar%20actividad.dc.html", step:"03", cta:"Publica tu actividad", color:"var(--rosa)", icon:"plus", mask:"uploads/tarjeta_03-crop.png", art:"uploads/dps_elementos_1080x1080_010726_ronda.png", title:"Quiero organizar actividades", desc:"Si eres organización o empresa, publica una actividad para que otras personas puedan conocerla o sumarse.", note:"¡También puedes convocar participantes si es abierta al público!" },
       ],
       activities: [
         { region:"Servicios voluntarios", date:"Sáb 26 jul", comuna:"Ñuñoa", modo:"Presencial", tags:["Medio ambiente","Al aire libre","Presencial"], img:"uploads/volunteers-little-kid-planting-tree-covering-hole-ground.jpg", tagbg:"var(--naranjo-100)", tagfg:"var(--naranjo-600)", title:"Jornada de reforestación urbana", desc:"Recupera un área verde de tu comuna junto a vecinos y voluntarios de toda la ciudad." },
