@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --naranjo:#e57200; --naranjo-600:#cc6600; --naranjo-100:#fdf0e3;
+    --gris:#63666A; --gris-700:#4a4d51; --gris-100:#eceded;
+    --teal:#074F71; --amarillo:#FAB600; --rosa:#C63663; --turquesa:#5CB8B2;
+    --ink:#33363a; --bg:#ffffff; --bg-warm:#faf7f3; --linea:#eceef0;
+    --font:'Inter',sans-serif; --font-title:'Raleway',sans-serif;
+  }
+  body{margin:0;background:var(--bg-warm);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-title);}
+  a{text-decoration:none;color:var(--naranjo);}
+  a:hover{color:var(--naranjo-600);}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+  .btn-primary{background:var(--naranjo);color:#fff;box-shadow:0 6px 18px -6px rgba(229,114,0,.55);}
+  .btn-primary:hover{background:var(--naranjo-600);transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(229,114,0,.6);}
+  .btn-outline{background:#fff;color:var(--gris-700);border-color:#e2e3e6;}
+  .btn-outline:hover{border-color:var(--naranjo);color:var(--naranjo);transform:translateY(-2px);}
+  .btn-danger{background:#fff;color:var(--rosa);border-color:#f0cdd8;}
+  .btn-danger:hover{background:var(--rosa);color:#fff;border-color:var(--rosa);transform:translateY(-2px);}
+  .btn-sm{font-size:13px;padding:9px 16px;}
+  .btn-ghost{background:transparent;color:var(--gris);border-color:transparent;}
+  .btn-ghost:hover{color:var(--naranjo);}
+  .navlink{color:var(--gris-700);font-size:15px;font-weight:500;position:relative;transition:color .18s ease;}
+  .navlink:hover{color:var(--naranjo);}
+  .navlink::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--naranjo);border-radius:2px;transition:width .22s ease;}
+  .navlink:hover::after{width:100%;}
+  .icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;border:1.5px solid #e2e3e6;background:#fff;color:var(--gris);cursor:pointer;transition:all .18s ease;}
+  .icon-btn:hover{border-color:var(--naranjo);color:var(--naranjo);}
+  @media (max-width:1180px){ .nav-links{gap:18px!important;font-size:14px;} .nav-logos{gap:12px!important;} .nav-logos img{height:40px!important;} }
+  @media (max-width:1020px){ .nav-links{display:none!important;} }
+  .fld{width:100%;box-sizing:border-box;font-family:var(--font);font-size:14.5px;color:var(--ink);background:#fff;border:1.5px solid #e4e6e8;border-radius:12px;padding:11px 14px;transition:border-color .18s ease,box-shadow .18s ease;}
+  .fld:focus{outline:none;border-color:var(--naranjo);box-shadow:0 0 0 4px rgba(229,114,0,.12);}
+  .fld::placeholder{color:#b3b6ba;}
+  .chip{cursor:pointer;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;border:1.5px solid #e4e6e8;background:#fff;color:var(--gris);transition:all .18s ease;}
+  .chip:hover{border-color:var(--naranjo);color:var(--naranjo);}
+  .chip.on{background:var(--naranjo-100);border-color:var(--naranjo);color:var(--naranjo-600);font-weight:600;}
+  .tab{cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid transparent;color:var(--gris);transition:all .18s ease;white-space:nowrap;}
+  .tab:hover{color:var(--naranjo);background:#fff;}
+  .tab.on{background:#fff;border-color:var(--naranjo);color:var(--naranjo-600);box-shadow:0 8px 20px -16px rgba(0,0,0,.35);}
+  .tab .count{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--gris-100);color:var(--gris-700);}
+  .tab.on .count{background:var(--naranjo-100);color:var(--naranjo-600);}
+  .sqbtn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:13px;border:1.5px solid #e2e3e6;background:#fff;color:var(--gris-700);transition:all .18s ease;white-space:nowrap;}
+  .sqbtn:hover{border-color:var(--naranjo);color:var(--naranjo);transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(229,114,0,.5);}
+  .sqbtn-danger{color:var(--rosa);}
+  .sqbtn-danger:hover{border-color:var(--rosa);color:var(--rosa);box-shadow:0 10px 22px -14px rgba(198,54,99,.5);}
+  .card{background:#fff;border:1px solid var(--linea);border-radius:24px;box-shadow:0 18px 40px -32px rgba(0,0,0,.22);}
+  .actcard{transition:transform .2s ease,box-shadow .2s ease;}
+  .actcard:hover{transform:translateY(-3px);box-shadow:0 24px 48px -30px rgba(0,0,0,.3);}
+  .seclabel{font-family:var(--font-title);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--naranjo-600);}
+  .helper{font-size:12.5px;line-height:1.55;color:var(--gris);font-weight:400;}
+  .lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--gris-700);}
+  .crumb{font-size:13px;color:#a9adb2;}
+  .crumb a{color:#a9adb2;}
+  .crumb a:hover{color:var(--naranjo);}
+  table.plist{width:100%;border-collapse:collapse;font-size:14px;}
+  table.plist th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a9adb2;padding:0 14px 12px;border-bottom:1px solid var(--linea);}
+  table.plist td{padding:14px;border-bottom:1px solid #f4f5f6;color:var(--gris-700);}
+  table.plist tr:hover td{background:#fdfcfb;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .5s cubic-bezier(.16,.7,.3,1) both;}
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e57200"/><rect x="22" y="26" width="56" height="12" rx="3" fill="#fff"/><rect x="22" y="44" width="56" height="12" rx="3" fill="#fff" opacity=".7"/><rect x="22" y="62" width="34" height="12" rx="3" fill="#fff" opacity=".45"/></svg></template>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;">
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);">
+    <nav style="max-width:1180px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:20px;">
+      <div class="nav-logos" style="flex:none;display:flex;align-items:center;gap:16px;min-width:0;">
+        <a href="index.html" aria-label="Volver al inicio" style="display:inline-flex;"><img src="uploads/dps-logo-header.png" alt="Día del Patrimonio Social 2026" style="height:46px;width:auto;object-fit:contain;"></a>
+        <span aria-hidden="true" style="width:1px;height:44px;background:#e4e5e7;"></span>
+        <a href="https://comunidad-org.cl" target="_blank" rel="noopener" style="display:inline-flex;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:58px;width:auto;object-fit:contain;"></a>
+      </div>
+      <div class="nav-links" style="display:flex;align-items:center;gap:24px;margin:0 auto;flex:0 1 auto;min-width:0;">
+        <a class="navlink" href="index.html#actividades">Actividades</a>
+        <a class="navlink" href="index.html#voluntariado">Voluntariado</a>
+        <a class="navlink" href="index.html#que-es">¿Qué es el Patrimonio Social?</a>
+        <a class="navlink" href="index.html#ediciones">Ediciones</a>
+        <a class="navlink" href="index.html#noticias">Noticias</a>
+      </div>
+      <div style="flex:none;display:flex;align-items:center;gap:12px;margin-left:auto;">
+        <a href="publicar-actividad.html" class="btn btn-primary">Publica tu actividad</a>
+        <div class="icon-btn" style="width:44px;height:44px;" aria-label="Accede a tu cuenta" title="Accede a tu cuenta" onClick="{{ goCuenta }}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3.2"></circle><path d="M6.6 19.2a6 6 0 0 1 10.8 0"></path></svg>
+        </div>
+        <a href="#instagram" class="icon-btn" style="width:44px;height:44px;" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="flex:1;">
+
+    <!-- ══ PANTALLA 0 — LOGIN ══ -->
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+      <div class="rise" style="max-width:1080px;margin:0 auto;padding:72px 32px 110px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;">
+        <div>
+          <h1 style="font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0 0 14px;color:var(--ink);text-wrap:pretty;">Accede a tu cuenta</h1>
+          <p style="font-size:17px;line-height:1.65;color:var(--gris);margin:0 0 28px;max-width:44ch;text-wrap:pretty;">Desde aquí podrás publicar, editar y hacer seguimiento a tus actividades del Día del Patrimonio Social.</p>
+          <img src="uploads/Construyamos_juntos-c2664680.png" alt="" aria-hidden="true" style="width:100%;max-width:520px;height:auto;display:block;">
+        </div>
+        <div class="card" style="padding:34px 32px;">
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <label class="lbl">Correo electrónico
+              <input class="fld" type="email" placeholder="contacto@organizacion.cl">
+            </label>
+            <label class="lbl">Contraseña
+              <input class="fld" type="password" placeholder="••••••••">
+            </label>
+            <div class="btn btn-primary" style="justify-content:center;" onClick="{{ goLista }}">Ingresar</div>
+            <a href="#" style="font-size:13.5px;font-weight:600;text-align:center;">¿Olvidaste tu contraseña?</a>
+          </div>
+          <p class="helper" style="margin:22px 0 0;padding-top:18px;border-top:1px solid var(--linea);font-style:italic;color:#a9adb2;">Nota UX/Desarrollo: método de autenticación pendiente de definición — posible reemplazo del campo contraseña por envío de código de verificación al correo.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 1 — MIS ACTIVIDADES ══ -->
+    <sc-if value="{{ isLista }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="max-width:1080px;margin:0 auto;padding:34px 32px 96px;">
+        <div class="crumb" style="margin-bottom:22px;"><a href="index.html">Inicio</a> → Mi cuenta</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;">
+          <div>
+            <h1 style="font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px;color:var(--ink);">Mis actividades</h1>
+            <p style="font-size:16.5px;line-height:1.6;color:var(--gris);margin:0;max-width:56ch;text-wrap:pretty;">Aquí puedes revisar el estado de tus actividades, editarlas y registrar nuevas iniciativas.</p>
+          </div>
+          <div class="btn btn-primary" onClick="{{ openNueva }}">+ Sumar nueva actividad</div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:13px;background:#fff8e6;border:1.5px solid #f6e0c6;border-radius:18px;padding:16px 18px;margin-bottom:26px;">
+          <span style="flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--amarillo);color:#fff;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5"></path><path d="M12 17h.01"></path></svg>
+          </span>
+          <div style="font-size:14.5px;line-height:1.6;color:#7a5e00;">Una actividad requiere tu atención. Revisa las observaciones y realiza los ajustes para que pueda ser publicada.</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <sc-for list="{{ filtros }}" as="f" hint-placeholder-count="6">
+            <div class="{{ f.cls }}" onClick="{{ f.go }}" title="{{ f.tip }}">{{ f.label }}<span class="count">{{ f.n }}</span></div>
+          </sc-for>
+        </div>
+        <div class="helper" style="margin-bottom:26px;">Pasa el cursor sobre cada estado para ver su significado.</div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ actividades }}" as="a" hint-placeholder-count="4">
+            <div class="card actcard" style="padding:22px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-left:4px solid {{ a.tono }};">
+              <div style="flex:1;min-width:260px;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                  <span style="font-family:var(--font-title);font-size:21px;font-weight:800;color:var(--ink);">{{ a.nombre }}</span>
+                  <sc-if value="{{ a.alerta }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:#fdeaf0;color:var(--rosa);">Requiere acción → revisa los comentarios</span>
+                  </sc-if>
+                </div>
+                <div style="font-size:14.5px;color:var(--gris);margin-bottom:10px;">{{ a.fecha }} · {{ a.comuna }}</div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  <sc-for list="{{ a.tags }}" as="t" hint-placeholder-count="2">
+                    <span style="font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--gris-100);color:var(--gris-700);">{{ t }}</span>
+                  </sc-for>
+                  <sc-if value="{{ a.verInscritos }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:13px;font-weight:600;color:var(--naranjo);cursor:pointer;margin-left:4px;" onClick="{{ goParticipantes }}">Ver participantes inscritos →</span>
+                  </sc-if>
+                </div>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+                <span style="font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:{{ a.estadoBg }};color:{{ a.estadoInk }};border:1.5px solid {{ a.estadoBorde }};">{{ a.estado }}</span>
+                <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;opacity:{{ a.opacidad }};">
+                  <div class="sqbtn" aria-label="Editar actividad" title="Editar actividad" onClick="{{ goEditar }}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path><path d="M18.4 2.6a2 2 0 0 1 2.8 2.8L12 14.6l-4 1 1-4z"></path></svg>
+                  </div>
+                  <div class="sqbtn" style="width:auto;padding:0 16px;gap:8px;font-size:14px;font-weight:600;" title="Duplicar actividad">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path></svg>
+                    Duplicar
+                  </div>
+                  <sc-if value="{{ a.borrable }}" hint-placeholder-val="{{ true }}">
+                    <div class="sqbtn sqbtn-danger" aria-label="Eliminar actividad" title="Eliminar actividad" onClick="{{ openCancelar }}">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 2 — EDITAR ACTIVIDAD ══ -->
+    <sc-if value="{{ isEditar }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="max-width:900px;margin:0 auto;padding:34px 32px 96px;">
+        <div class="crumb" style="margin-bottom:20px;">Mi cuenta → <a href="#" onClick="{{ goLista }}">Mis actividades</a> → Editar</div>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink);">Editar actividad</h1>
+
+        <div style="display:flex;align-items:flex-start;gap:13px;background:#eaf6f5;border:1.5px solid #cbe7e5;border-radius:18px;padding:16px 18px;margin-bottom:26px;">
+          <span style="flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--turquesa);color:#fff;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          <div style="font-size:14.5px;line-height:1.6;color:#0d6b64;">Esta actividad está publicada. Los cambios que guardes se actualizarán inmediatamente en el sitio web.<br><span style="color:#3f8b85;">Si modificas la fecha, el lugar o la hora, te recomendamos informar también a las personas inscritas.</span></div>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:18px;">Sobre la actividad</div>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <label class="lbl">Nombre de la actividad *
+                <input class="fld" value="Jornada de acompañamiento a personas mayores">
+              </label>
+              <label class="lbl">Descripción * — máx. 1.000 caracteres
+                <textarea class="fld" rows="4" style="resize:vertical;" maxLength="1000" onInput="{{ onDesc }}">Una mañana de encuentro intergeneracional en el barrio: conversaciones, talleres de memoria y una once compartida junto a las personas mayores del sector.</textarea>
+                <span style="display:flex;justify-content:space-between;gap:12px;">
+                  <span class="helper">Máximo 1.000 caracteres.</span>
+                  <span class="helper" style="color:{{ descColor }};font-variant-numeric:tabular-nums;">{{ descCount }}</span>
+                </span>
+              </label>
+              <div>
+                <div class="lbl" style="margin-bottom:9px;">Formato *</div>
+                <div style="display:flex;gap:8px;">
+                  <sc-for list="{{ formatos }}" as="f" hint-placeholder-count="3">
+                    <div class="{{ f.cls }}" onClick="{{ f.go }}">{{ f.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:18px;">Fecha y lugar</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <label class="lbl">Fecha de inicio *<input class="fld" value="26 / 07 / 2026"></label>
+              <label class="lbl">Fecha de término<input class="fld" value="26 / 07 / 2026"></label>
+              <label class="lbl">Hora de inicio (opcional)<input class="fld" value="10:00"></label>
+              <label class="lbl">Hora de término (opcional)<input class="fld" value="13:30"></label>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:20px 0;">
+              <span style="flex:1;height:1px;background:var(--linea);"></span>
+              <span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b7babe;">o bien</span>
+              <span style="flex:1;height:1px;background:var(--linea);"></span>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin-bottom:20px;">
+              <input type="checkbox" style="width:18px;height:18px;accent-color:var(--naranjo);margin-top:2px;">
+              <span style="font-size:14.5px;color:var(--ink);">Disponible de forma permanente
+                <span class="helper" style="display:block;margin-top:3px;">Al marcar esta opción, los campos de fecha y hora se deshabilitarán. Usa esta opción para actividades que no tienen una fecha específica.</span>
+              </span>
+            </label>
+            <label class="lbl">Dirección *
+              <input class="fld" value="Av. Irarrázaval 2345, Ñuñoa">
+              <span class="helper">Región y comuna se detectan automáticamente.</span>
+            </label>
+          </div>
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:18px;">Temas y público</div>
+            <div class="lbl" style="margin-bottom:9px;">Temas de la actividad (hasta 3) *</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ temas }}" as="t" hint-placeholder-count="14">
+                <div class="{{ t.cls }}" onClick="{{ t.go }}">{{ t.label }}</div>
+              </sc-for>
+            </div>
+
+            <div class="lbl" style="margin:24px 0 9px;">¿Qué características tiene tu actividad? *</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ caracteristicas }}" as="c" hint-placeholder-count="15">
+                <div class="{{ c.cls }}" onClick="{{ c.go }}">{{ c.label }}</div>
+              </sc-for>
+            </div>
+            <div class="helper" style="margin-top:8px;">Selecciona hasta 5 características.</div>
+
+            <div class="lbl" style="margin:24px 0 9px;">¿Quién es el público beneficiado por esta actividad? *</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ publico }}" as="p" hint-placeholder-count="10">
+                <div class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.label }}</div>
+              </sc-for>
+            </div>
+            <div class="helper" style="margin-top:8px;">Selecciona todas las que correspondan.</div>
+
+            <div class="lbl" style="margin:24px 0 9px;">¿La actividad es accesible para personas con discapacidad?</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ accesos }}" as="a" hint-placeholder-count="6">
+                <div class="{{ a.cls }}" onClick="{{ a.go }}">{{ a.label }}</div>
+              </sc-for>
+            </div>
+            <div class="helper" style="margin-top:8px;">Marca todas las características que correspondan.</div>
+          </div>
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:18px;">Público de la actividad</div>
+            <label class="lbl" style="max-width:260px;">Cantidad de participantes estimados
+              <input class="fld" value="80">
+            </label>
+
+            <div class="seclabel" style="margin:26px 0 14px;color:var(--gris-700);letter-spacing:.08em;">Registro de asistentes</div>
+            <div class="lbl" style="margin-bottom:9px;">¿Esta actividad es abierta al público?</div>
+            <div style="display:flex;gap:8px;">
+              <div class="{{ abiertaSiCls }}" onClick="{{ abiertaSi }}">Sí</div>
+              <div class="{{ abiertaNoCls }}" onClick="{{ abiertaNo }}">No</div>
+            </div>
+            <div class="lbl" style="margin:20px 0 9px;">¿Las personas deben inscribirse para asistir?</div>
+            <div style="display:flex;gap:8px;">
+              <div class="{{ inscSiCls }}" onClick="{{ inscSi }}">Sí</div>
+              <div class="{{ inscNoCls }}" onClick="{{ inscNo }}">No</div>
+            </div>
+            <sc-if value="{{ insc }}" hint-placeholder-val="{{ true }}">
+              <label class="lbl" style="margin-top:16px;max-width:260px;">Cupos disponibles
+                <input class="fld" value="62">
+                <span class="helper">Los cupos disponibles son editables manualmente para reflejar inscripciones recibidas por fuera del sitio web.</span>
+              </label>
+            </sc-if>
+            <label class="lbl" style="margin-top:20px;">¿Qué deben saber las personas antes de asistir? (opcional)
+              <textarea class="fld" rows="2" style="resize:vertical;" placeholder="Campo no obligatorio"></textarea>
+            </label>
+          </div>
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:6px;">Información de contacto</div>
+            <p style="font-size:14px;color:var(--gris);margin:0 0 18px;">Estos datos aparecerán visibles en la ficha pública de la actividad.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <label class="lbl">Correo de contacto público
+                <input class="fld" value="contacto@cruzroja.cl">
+              </label>
+              <label class="lbl">Enlace a red social
+                <input class="fld" value="https://instagram.com/cruzrojachile">
+                <span class="helper">Instagram, Facebook u otro.</span>
+              </label>
+              <label class="lbl">Enlace a página web (opcional)
+                <input class="fld" placeholder="https://tusitio.cl">
+                <span class="helper">Si tu actividad tiene una página con más información, compártela aquí.</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="padding:30px;border-bottom:1px solid var(--linea);">
+            <div class="seclabel" style="margin-bottom:18px;">Imagen</div>
+            <div class="lbl" style="margin-bottom:10px;">Imagen de la actividad</div>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <img src="uploads/dps_elementos_1080x1080_010726_ronda.png" alt="Imagen actual de la actividad" style="width:170px;height:96px;object-fit:cover;border-radius:16px;border:1px solid var(--linea);">
+              <div>
+                <div class="btn btn-outline btn-sm">Cambiar imagen</div>
+                <div class="helper" style="margin-top:7px;">PNG o JPG · máx. 2 MB · 1200×600 px recomendado.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:30px;">
+            <div class="seclabel" style="margin-bottom:18px;">Colaboración</div>
+            <div class="lbl" style="margin-bottom:9px;">¿Esta iniciativa se realiza en colaboración con otra(s) organización(es) o institución(es)?</div>
+            <div style="display:flex;gap:8px;">
+              <div class="{{ colabSiCls }}" onClick="{{ colabSi }}">Sí</div>
+              <div class="{{ colabNoCls }}" onClick="{{ colabNo }}">No</div>
+            </div>
+            <sc-if value="{{ colab }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ colabRows }}" as="r" hint-placeholder-count="2">
+                  <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;">
+                    <label class="lbl">Nombre de la organización
+                      <input class="fld" value="{{ r.nombre }}">
+                    </label>
+                    <label class="lbl">Tipo de organización
+                      <select class="fld"><option>Seleccione</option><option>Organización sin fines de lucro</option><option>Empresa o institución privada</option><option>Institución educativa</option><option>Municipalidad u organismo público</option></select>
+                    </label>
+                    <div class="icon-btn" aria-label="Quitar colaborador" onClick="{{ r.quitar }}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                    </div>
+                  </div>
+                </sc-for>
+                <div>
+                  <div class="btn btn-outline btn-sm" onClick="{{ addColab }}">+ Agregar otro colaborador</div>
+                  <div class="helper" style="margin-top:8px;">Cada colaborador agrega una nueva fila con nombre y tipo de organización.</div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="padding:20px 30px;border-top:1px solid var(--linea);background:#fdfcfb;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div class="btn btn-danger btn-sm" onClick="{{ openCancelar }}">Cancelar actividad</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <div class="btn btn-outline">Vista previa</div>
+              <div class="btn btn-outline" onClick="{{ goLista }}">Cancelar</div>
+              <div class="btn btn-primary" onClick="{{ goGuardado }}">Actualizar actividad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 2B — CAMBIOS GUARDADOS ══ -->
+    <sc-if value="{{ isGuardado }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="max-width:720px;margin:0 auto;padding:88px 32px 120px;text-align:center;">
+        <img src="uploads/logo-corazon-15f12e4a.png" alt="" aria-hidden="true" style="width:200px;max-width:100%;height:auto;display:block;margin:0 auto 24px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.14));">
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0 0 14px;color:var(--ink);text-wrap:pretty;">¡Tus cambios ya están publicados!</h1>
+        <p style="font-size:17px;line-height:1.65;color:var(--gris);margin:0 auto 32px;max-width:46ch;text-wrap:pretty;">La información de tu actividad se actualizó correctamente y ya está visible para las personas que visitan el sitio.</p>
+        <div class="btn btn-primary" onClick="{{ goLista }}">Volver a mis actividades</div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 4 — PARTICIPANTES ══ -->
+    <sc-if value="{{ isParticipantes }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="max-width:1080px;margin:0 auto;padding:34px 32px 96px;">
+        <div class="crumb" style="margin-bottom:20px;">Mi cuenta → <a href="#" onClick="{{ goLista }}">Mis actividades</a> → Participantes</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;">
+          <div>
+            <div class="btn btn-outline btn-sm" style="margin-bottom:16px;" onClick="{{ goLista }}">← Volver a mis actividades</div>
+            <h1 style="font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px;color:var(--ink);">Participantes inscritos</h1>
+            <p style="font-size:16px;color:var(--gris);margin:0;">Jornada de acompañamiento a personas mayores · Sáb 26 jul · Ñuñoa</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <div class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+              Exportar lista
+            </div>
+            <span class="helper">Exporta en formato Excel (.xlsx)</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px;">
+          <sc-for list="{{ metricas }}" as="m" hint-placeholder-count="3">
+            <div class="card" style="padding:22px 24px;">
+              <div style="font-family:var(--font-title);font-size:38px;font-weight:800;line-height:1;color:{{ m.color }};margin-bottom:6px;font-variant-numeric:tabular-nums;">{{ m.valor }}</div>
+              <div style="font-size:14px;color:var(--gris);">{{ m.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="card" style="padding:24px;margin-bottom:18px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;">
+          <label class="lbl" style="max-width:200px;">Editar cupos disponibles
+            <input class="fld" value="56">
+          </label>
+          <div class="helper" style="flex:1;min-width:240px;max-width:56ch;">El número que definas aquí se refleja en la ficha pública de la actividad. Puedes ajustarlo manualmente para reflejar inscripciones recibidas por canales externos al sitio web.</div>
+          <div class="btn btn-outline btn-sm">Guardar cupos</div>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+            <input class="fld" style="flex:1;min-width:240px;" placeholder="Buscar por nombre o correo">
+            <select class="fld" style="width:auto;min-width:180px;"><option>Todos los estados</option><option>Confirmado</option><option>Pendiente</option></select>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="plist">
+              <thead>
+                <tr><th>Nombre</th><th>Correo</th><th>Fecha inscripción</th><th>Mayor de edad</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ inscritos }}" as="p" hint-placeholder-count="8">
+                  <tr>
+                    <td style="font-weight:600;color:var(--ink);">{{ p.nombre }}</td>
+                    <td>{{ p.correo }}</td>
+                    <td>{{ p.fecha }}</td>
+                    <td>{{ p.mayor }}</td>
+                    <td><span style="font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:{{ p.bg }};color:{{ p.ink }};">{{ p.estado }}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;">
+            <span class="helper">Mostrando 8 de 24 participantes</span>
+            <div class="btn btn-outline btn-sm">Ver todos</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- ══ MODAL — SUMAR NUEVA ACTIVIDAD ══ -->
+  <sc-if value="{{ modalNueva }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:80;background:rgba(51,54,58,.45);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px;">
+      <div style="background:#fff;border-radius:26px;padding:34px 32px;max-width:560px;width:100%;box-sizing:border-box;box-shadow:0 40px 80px -40px rgba(0,0,0,.5);">
+        <h2 style="font-size:26px;font-weight:800;line-height:1.2;margin:0 0 10px;color:var(--ink);">¿Cómo quieres sumar tu nueva actividad?</h2>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--gris);margin:0 0 24px;text-wrap:pretty;">Puedes empezar de cero o duplicar una actividad que ya publicaste y ajustar los datos.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;">
+          <a href="publicar-actividad.html" style="text-align:left;background:#fff;border:2px solid #e8e9eb;border-radius:20px;padding:20px;color:inherit;display:block;">
+            <div style="font-family:var(--font-title);font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px;">Crear desde cero</div>
+            <div style="font-size:14px;line-height:1.55;color:var(--gris);">Completa el formulario paso a paso.</div>
+          </a>
+          <div style="text-align:left;background:var(--naranjo-100);border:2px solid var(--naranjo);border-radius:20px;padding:20px;cursor:pointer;">
+            <div style="font-family:var(--font-title);font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px;">Duplicar una actividad existente</div>
+            <div style="font-size:14px;line-height:1.55;color:var(--gris-700);">Elige cuál copiar de tu lista de actividades.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <div class="btn btn-outline" onClick="{{ closeModales }}">Volver</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ PANTALLA 3 — MODAL DE CANCELACIÓN ══ -->
+  <sc-if value="{{ modalCancelar }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:80;background:rgba(51,54,58,.45);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px;">
+      <div style="background:#fff;border-radius:26px;padding:34px 32px;max-width:500px;width:100%;box-sizing:border-box;box-shadow:0 40px 80px -40px rgba(0,0,0,.5);text-align:center;">
+        <span style="display:grid;place-items:center;width:60px;height:60px;border-radius:999px;background:#fdeaf0;color:var(--rosa);margin:0 auto 18px;">
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+        </span>
+        <h2 style="font-size:26px;font-weight:800;line-height:1.2;margin:0 0 12px;color:var(--ink);text-wrap:pretty;">¿Seguro que quieres cancelar esta actividad?</h2>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--gris);margin:0 0 16px;text-wrap:pretty;">Dejará de aparecer en el calendario del Día del Patrimonio Social y las personas inscritas recibirán una notificación por correo. Tu actividad quedará guardada en tus borradores.</p>
+        <p style="font-size:14px;line-height:1.6;color:#7a5e00;background:#fff8e6;border:1.5px solid #f6e0c6;border-radius:14px;padding:13px 16px;margin:0 0 24px;text-wrap:pretty;">Hay 24 personas inscritas. Les enviaremos automáticamente un correo informando la cancelación.</p>
+        <div style="display:flex;gap:10px;">
+          <div class="btn btn-outline" style="flex:1;justify-content:center;" onClick="{{ closeModales }}">Volver</div>
+          <div class="btn btn-danger" style="flex:1.2;justify-content:center;" onClick="{{ confirmCancelar }}">Cancelar actividad</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="background:#fff;border-top:1px solid var(--linea);margin-top:auto;">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+      <img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:44px;width:auto;object-fit:contain;">
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--gris);">
+        <a href="#">Política de privacidad</a>
+        <span>diadelpatrimoniosocial@comunidad-org.cl</span>
+        <span>@diadelpatrimoniosocial</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const FORMATOS = ["Presencial", "Online", "Híbrido"];
+const TEMAS = ["Educación y formación", "Salud", "Bienestar", "Arte, cultura y oficios", "Deporte, recreación y actividad física", "Medio ambiente", "Animales y biodiversidad", "Desarrollo comunitario", "Vivienda y hábitat", "Empleo, empleabilidad y emprendimiento", "Inclusión y derechos", "Filantropía y voluntariado", "Emergencias y gestión del riesgo", "Otro"];
+const CARACS = ["Para participar en familia", "Para jóvenes", "Para personas mayores", "Intergeneracional", "Inclusiva", "Bajo techo", "Al aire libre", "Accesible en transporte público", "Cupos limitados", "Pet friendly", "Actividad breve (hasta 1 hora)", "Experiencia participativa", "Ideal para quienes quieren conocer organizaciones", "Ideal para equipos de empresas", "Ideal para establecimientos educacionales"];
+const PUBLICO = ["Niñas y niños", "Jóvenes", "Personas mayores", "Familias", "Personas con discapacidad", "Público general", "Organizaciones sin fines de lucro", "Empresas", "Establecimientos educacionales", "Otros"];
+const ACCESOS = ["Acceso universal", "Tiene intérprete de Lengua de Señas chilena", "Material accesible", "Espacio tranquilo", "Transcripción en vivo de la presentación", "No cuenta con medidas específicas"];
+
+const ESTADOS = {
+  publicada: { txt: "Tu actividad ya es parte del Día del Patrimonio Social", bg: "#eaf6f5", ink: "#0d6b64", borde: "#cbe7e5", tono: "#5CB8B2" },
+  revision: { txt: "Estamos revisando tu actividad", bg: "#fff8e6", ink: "#8a6a00", borde: "#f6e0c6", tono: "#FAB600" },
+  ajustes: { txt: "Necesitamos algunos ajustes", bg: "#fdeaf0", ink: "#a82249", borde: "#f0cdd8", tono: "#C63663" },
+  cancelada: { txt: "Cancelada", bg: "#f1f2f3", ink: "#63666A", borde: "#e4e6e8", tono: "#c3c6ca" },
+};
+
+const ACTIVIDADES = [
+  { nombre: "Jornada de acompañamiento a personas mayores", fecha: "26 julio 2026", comuna: "Ñuñoa", tags: ["Medio ambiente", "Comunidad"], estado: "publicada", filtro: "Publicadas" },
+  { nombre: "Taller de lectura en la plaza", fecha: "2 agosto 2026", comuna: "Santiago", tags: ["Educación", "Infancia"], estado: "revision", filtro: "Estamos revisando" },
+  { nombre: "Ruta patrimonial de oficios", fecha: "10 agosto 2026", comuna: "Providencia", tags: ["Cultura", "Personas mayores"], estado: "ajustes", filtro: "Necesita ajustes", alerta: true },
+  { nombre: "Operativo de salud comunitario", fecha: "14 julio 2026", comuna: "Las Condes", tags: ["Salud y bienestar"], estado: "cancelada", filtro: "Canceladas" },
+];
+
+const FILTROS = [
+  { label: "Todas", n: 7, tip: "Todas tus actividades, en cualquier estado" },
+  { label: "Publicadas", n: 2, tip: "Ya visibles en el calendario del Día del Patrimonio Social" },
+  { label: "Estamos revisando", n: 1, tip: "En revisión por el equipo organizador" },
+  { label: "Necesita ajustes", n: 1, tip: "Tienen observaciones que debes resolver" },
+  { label: "Canceladas", n: 1, tip: "Ya no aparecen en el calendario" },
+  { label: "Borradores", n: 2, tip: "Guardadas sin enviar a revisión" },
+];
+
+const INSCRITOS = [
+  ["María González", "maria@ejemplo.cl", "15 jun 2026", "Sí", "Confirmado"],
+  ["Carlos Pérez", "carlos@ejemplo.cl", "16 jun 2026", "Sí", "Confirmado"],
+  ["Ana Martínez", "ana@ejemplo.cl", "17 jun 2026", "No", "Pendiente"],
+  ["Rodrigo Silva", "rodrigo@ejemplo.cl", "18 jun 2026", "Sí", "Confirmado"],
+  ["Javiera Rojas", "javiera@ejemplo.cl", "18 jun 2026", "Sí", "Confirmado"],
+  ["Pedro Fuentes", "pedro@ejemplo.cl", "19 jun 2026", "Sí", "Pendiente"],
+  ["Camila Torres", "camila@ejemplo.cl", "20 jun 2026", "Sí", "Confirmado"],
+  ["Tomás Herrera", "tomas@ejemplo.cl", "21 jun 2026", "No", "Pendiente"],
+];
+
+class Component extends DCLogic {
+  state = {
+    vista: "login", modal: null, filtro: "Todas",
+    formato: 0, temas: [7, 2], caracs: [2, 3, 5], publico: [2, 3], accesos: [0, 2],
+    abierta: true, insc: true, colab: true, descLen: 160,
+    colabRows: ["Municipalidad de Ñuñoa", "Club de Adulto Mayor Los Aromos"],
+  };
+
+  ir(vista) { return () => this.setState({ vista, modal: null }); }
+  toggle(key, i, max) {
+    return () => this.setState(s => {
+      const cur = s[key];
+      if (cur.includes(i)) return { [key]: cur.filter(x => x !== i) };
+      const next = max && cur.length >= max ? cur.slice(1) : cur;
+      return { [key]: next.concat(i) };
+    });
+  }
+  chips(list, key, max) {
+    return list.map((label, i) => ({
+      label, cls: this.state[key].includes(i) ? "chip on" : "chip", go: this.toggle(key, i, max),
+    }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const acts = s.filtro === "Todas" ? ACTIVIDADES : ACTIVIDADES.filter(a => a.filtro === s.filtro);
+
+    return {
+      isLogin: s.vista === "login", isLista: s.vista === "lista", isEditar: s.vista === "editar",
+      isGuardado: s.vista === "guardado", isParticipantes: s.vista === "participantes",
+      logueado: s.vista !== "login", anonimo: s.vista === "login",
+      modalNueva: s.modal === "nueva", modalCancelar: s.modal === "cancelar",
+
+      goCuenta: this.ir("login"),
+      goLista: this.ir("lista"), goEditar: this.ir("editar"), goGuardado: this.ir("guardado"),
+      goParticipantes: this.ir("participantes"),
+      openNueva: () => this.setState({ modal: "nueva" }),
+      openCancelar: () => this.setState({ modal: "cancelar" }),
+      closeModales: () => this.setState({ modal: null }),
+      confirmCancelar: () => this.setState({ vista: "lista", modal: null }),
+
+      filtros: FILTROS.map(f => ({
+        ...f, cls: s.filtro === f.label ? "tab on" : "tab",
+        go: () => this.setState({ filtro: f.label }),
+      })),
+
+      actividades: acts.map(a => {
+        const e = ESTADOS[a.estado];
+        return {
+          ...a, alerta: !!a.alerta, estado: e.txt, estadoBg: e.bg, estadoInk: e.ink, estadoBorde: e.borde, tono: e.tono,
+          borrable: a.estado !== "cancelada", opacidad: a.estado === "cancelada" ? .45 : 1,
+          verInscritos: a.estado === "publicada",
+        };
+      }),
+
+      onDesc: (e) => this.setState({ descLen: e.target.value.length }),
+      descCount: s.descLen + " / 1.000",
+      descColor: s.descLen > 900 ? "var(--rosa)" : "var(--gris)",
+
+      formatos: FORMATOS.map((label, i) => ({ label, cls: s.formato === i ? "chip on" : "chip", go: () => this.setState({ formato: i }) })),
+      temas: this.chips(TEMAS, "temas", 3),
+      caracteristicas: this.chips(CARACS, "caracs", 5),
+      publico: this.chips(PUBLICO, "publico"),
+      accesos: this.chips(ACCESOS, "accesos"),
+
+      abiertaSiCls: s.abierta ? "chip on" : "chip", abiertaNoCls: s.abierta ? "chip" : "chip on",
+      abiertaSi: () => this.setState({ abierta: true }), abiertaNo: () => this.setState({ abierta: false }),
+      insc: s.insc,
+      inscSiCls: s.insc ? "chip on" : "chip", inscNoCls: s.insc ? "chip" : "chip on",
+      inscSi: () => this.setState({ insc: true }), inscNo: () => this.setState({ insc: false }),
+      colab: s.colab,
+      colabSiCls: s.colab ? "chip on" : "chip", colabNoCls: s.colab ? "chip" : "chip on",
+      colabSi: () => this.setState({ colab: true }), colabNo: () => this.setState({ colab: false }),
+
+      colabRows: s.colabRows.map((nombre, i) => ({
+        nombre, quitar: () => this.setState(st => ({ colabRows: st.colabRows.filter((_, j) => j !== i) })),
+      })),
+      addColab: () => this.setState(st => ({ colabRows: st.colabRows.concat("") })),
+
+      metricas: [
+        { valor: "24", label: "inscritos", color: "var(--naranjo)" },
+        { valor: "80", label: "cupos totales", color: "var(--teal)" },
+        { valor: "56", label: "cupos disponibles", color: "var(--turquesa)" },
+      ],
+
+      inscritos: INSCRITOS.map(([nombre, correo, fecha, mayor, estado]) => ({
+        nombre, correo, fecha, mayor, estado,
+        bg: estado === "Confirmado" ? "#eaf6f5" : "#fff8e6",
+        ink: estado === "Confirmado" ? "#0d6b64" : "#8a6a00",
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
