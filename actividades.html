@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --naranjo:#e57200; --naranjo-600:#cc6600; --naranjo-100:#fdf0e3;
+    --gris:#63666A; --gris-700:#4a4d51; --gris-100:#eceded;
+    --teal:#074F71; --amarillo:#FAB600; --rosa:#C63663; --turquesa:#5CB8B2;
+    --ink:#33363a; --bg-warm:#faf7f3; --linea:#eceef0;
+    --font:'Inter',sans-serif; --font-title:'Raleway',sans-serif;
+  }
+  body{margin:0;background:var(--bg-warm);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-title);}
+  a{text-decoration:none;color:var(--naranjo);}
+  a:hover{color:var(--naranjo-600);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font);font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+  .btn-primary{background:var(--naranjo);color:#fff;box-shadow:0 6px 18px -6px rgba(229,114,0,.55);}
+  .btn-primary:hover{background:var(--naranjo-600);transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(229,114,0,.6);}
+  .btn-outline{background:#fff;color:var(--gris-700);border-color:#e2e3e6;}
+  .btn-outline:hover{border-color:var(--naranjo);color:var(--naranjo);transform:translateY(-2px);}
+  .btn-sm{font-size:13px;padding:9px 16px;}
+  .navlink{color:var(--gris-700);font-size:15px;font-weight:500;position:relative;transition:color .18s ease;}
+  .navlink:hover{color:var(--naranjo);}
+  .navlink::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--naranjo);border-radius:2px;transition:width .22s ease;}
+  .navlink:hover::after{width:100%;}
+  .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1.5px solid #e2e3e6;background:#fff;color:var(--gris);cursor:pointer;transition:all .18s ease;}
+  .icon-btn:hover{border-color:var(--naranjo);color:var(--naranjo);}
+  @media (max-width:1180px){ .nav-links{gap:18px!important;font-size:14px;} .nav-logos{gap:12px!important;} .nav-logos img{height:40px!important;} }
+  @media (max-width:1020px){ .nav-links{display:none!important;} }
+  .card{background:#fff;border:1px solid var(--linea);border-radius:24px;box-shadow:0 18px 40px -32px rgba(0,0,0,.22);}
+  .fld{width:100%;box-sizing:border-box;font-family:var(--font);font-size:14.5px;color:var(--ink);background:#fff;border:1.5px solid #e4e6e8;border-radius:12px;padding:11px 14px;transition:border-color .18s ease,box-shadow .18s ease;}
+  .fld:focus{outline:none;border-color:var(--naranjo);box-shadow:0 0 0 4px rgba(229,114,0,.12);}
+  .fld::placeholder{color:#b3b6ba;}
+  .lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--gris-700);}
+  .helper{font-size:12.5px;line-height:1.55;color:var(--gris);}
+  .crumb{font-size:13px;color:#a9adb2;}
+  .crumb a{color:#a9adb2;}
+  .crumb a:hover{color:var(--naranjo);}
+  .filtro{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:14.5px;color:var(--gris-700);padding:6px 0;transition:color .16s ease;}
+  .filtro:hover{color:var(--naranjo);}
+  .filtro .n{font-size:12.5px;font-weight:600;color:#a9adb2;font-variant-numeric:tabular-nums;}
+  .filtro.on{color:var(--naranjo-600);font-weight:600;}
+  .box{flex:none;display:grid;place-items:center;width:19px;height:19px;border-radius:6px;border:1.5px solid #dcdee1;background:#fff;color:#fff;transition:all .16s ease;}
+  .filtro.on .box{background:var(--naranjo);border-color:var(--naranjo);}
+  .fgroup{font-family:var(--font-title);font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--naranjo-600);margin-bottom:10px;}
+  .vermas{font-size:13px;font-weight:600;color:var(--naranjo);cursor:pointer;padding-top:6px;display:inline-block;}
+  .vermas:hover{color:var(--naranjo-600);}
+  .tag{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--gris-100);color:var(--gris-700);}
+  .tag-naranjo{background:var(--naranjo-100);color:var(--naranjo-600);}
+  .tag-turquesa{background:#eaf6f5;color:#0d6b64;}
+  .actcard{overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer;}
+  .actcard:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.32);}
+  .step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#b7babe;white-space:nowrap;}
+  .step .num{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--gris-100);color:#a9adb2;font-size:12px;font-weight:700;}
+  .step.done{color:var(--gris-700);cursor:pointer;}
+  .step.done .num{background:var(--turquesa);color:#fff;}
+  .step.on{color:var(--naranjo-600);}
+  .step.on .num{background:var(--naranjo);color:#fff;}
+  .pg{display:grid;place-items:center;min-width:38px;height:38px;padding:0 10px;box-sizing:border-box;border-radius:11px;border:1.5px solid #e4e6e8;background:#fff;color:var(--gris-700);font-size:14px;font-weight:600;cursor:pointer;transition:all .16s ease;}
+  .pg:hover{border-color:var(--naranjo);color:var(--naranjo);}
+  .pg.on{background:var(--naranjo);border-color:var(--naranjo);color:#fff;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .5s cubic-bezier(.16,.7,.3,1) both;}
+  @media (max-width:900px){ .catgrid{grid-template-columns:1fr!important;} .fichagrid{grid-template-columns:1fr!important;} .cards{grid-template-columns:1fr!important;} }
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e57200"/><rect x="18" y="24" width="20" height="52" rx="3" fill="#fff" opacity=".65"/><rect x="44" y="24" width="38" height="24" rx="3" fill="#fff"/><rect x="44" y="52" width="38" height="24" rx="3" fill="#fff"/></svg></template>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;">
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);">
+    <nav style="max-width:1180px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:20px;">
+      <div class="nav-logos" style="flex:none;display:flex;align-items:center;gap:16px;min-width:0;">
+        <a href="index.html" aria-label="Volver al inicio" style="display:inline-flex;"><img src="uploads/dps-logo-header.png" alt="Día del Patrimonio Social 2026" style="height:46px;width:auto;object-fit:contain;"></a>
+        <span aria-hidden="true" style="width:1px;height:44px;background:#e4e5e7;"></span>
+        <a href="https://comunidad-org.cl" target="_blank" rel="noopener" style="display:inline-flex;"><img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:58px;width:auto;object-fit:contain;"></a>
+      </div>
+      <div class="nav-links" style="display:flex;align-items:center;gap:24px;margin:0 auto;flex:0 1 auto;min-width:0;">
+        <a class="navlink" href="#" onClick="{{ goCatalogo }}">Actividades</a>
+        <a class="navlink" href="index.html#voluntariado">Voluntariado</a>
+        <a class="navlink" href="index.html#que-es">¿Qué es el Patrimonio Social?</a>
+        <a class="navlink" href="index.html#ediciones">Ediciones</a>
+        <a class="navlink" href="index.html#noticias">Noticias</a>
+      </div>
+      <div style="flex:none;display:flex;align-items:center;gap:12px;margin-left:auto;">
+        <a href="publicar-actividad.html" class="btn btn-primary">Publica tu actividad</a>
+        <a href="mi-cuenta.html" class="icon-btn" aria-label="Accede a tu cuenta" title="Accede a tu cuenta">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3.2"></circle><path d="M6.6 19.2a6 6 0 0 1 10.8 0"></path></svg>
+        </a>
+        <a href="#instagram" class="icon-btn" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="flex:1;">
+
+    <!-- ══ PANTALLA 1 — CATÁLOGO ══ -->
+    <sc-if value="{{ isCatalogo }}" hint-placeholder-val="{{ true }}">
+      <div class="rise" style="max-width:1180px;margin:0 auto;padding:30px 32px 96px;">
+        <div class="crumb" style="margin-bottom:20px;"><a href="index.html">Inicio</a> → Actividades</div>
+        <div style="margin-bottom:32px;">
+          <h1 style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px;color:var(--ink);">Ver actividades</h1>
+          <p style="font-size:17.5px;line-height:1.6;color:var(--gris);margin:0;max-width:52ch;text-wrap:pretty;">Explora e inscríbete en un panorama solidario cerca de ti</p>
+        </div>
+
+        <div class="catgrid" style="display:grid;grid-template-columns:268px 1fr;gap:34px;align-items:start;">
+
+          <aside class="card" style="padding:26px 24px;position:sticky;top:96px;">
+            <div style="margin-bottom:22px;">
+              <div class="fgroup">Región</div>
+              <sc-for list="{{ regiones }}" as="r" hint-placeholder-count="3">
+                <div class="{{ r.cls }}" onClick="{{ r.go }}">
+                  <span style="display:flex;align-items:center;gap:10px;">
+                    <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                    {{ r.label }}
+                  </span>
+                  <span class="n">{{ r.n }}</span>
+                </div>
+              </sc-for>
+              <span class="vermas">Ver más…</span>
+            </div>
+
+            <div style="height:1px;background:var(--linea);margin:0 0 22px;"></div>
+
+            <div style="margin-bottom:22px;">
+              <div class="fgroup">Tema de la actividad</div>
+              <sc-for list="{{ temas }}" as="t" hint-placeholder-count="5">
+                <div class="{{ t.cls }}" onClick="{{ t.go }}">
+                  <span style="display:flex;align-items:center;gap:10px;">
+                    <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                    {{ t.label }}
+                  </span>
+                </div>
+              </sc-for>
+              <span class="vermas">Ver más…</span>
+            </div>
+
+            <div style="height:1px;background:var(--linea);margin:0 0 22px;"></div>
+
+            <div style="margin-bottom:20px;">
+              <div class="fgroup">Formato</div>
+              <sc-for list="{{ formatos }}" as="f" hint-placeholder-count="3">
+                <div class="{{ f.cls }}" onClick="{{ f.go }}">
+                  <span style="display:flex;align-items:center;gap:10px;">
+                    <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                    {{ f.label }}
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="height:1px;background:var(--linea);margin:0 0 16px;"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;" onClick="{{ toggleMas }}">
+              <span style="font-family:var(--font-title);font-size:14.5px;font-weight:800;color:var(--gris-700);">Más filtros</span>
+              <span class="icon-btn" style="width:30px;height:30px;border:none;background:var(--gris-100);color:var(--gris-700);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{ masRot }});transition:transform .2s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </div>
+
+            <sc-if value="{{ mas }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:18px;">
+                <div class="fgroup">Comuna</div>
+                <sc-for list="{{ comunas }}" as="c" hint-placeholder-count="4">
+                  <div class="{{ c.cls }}" onClick="{{ c.go }}">
+                    <span style="display:flex;align-items:center;gap:10px;">
+                      <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                      {{ c.label }}
+                    </span>
+                    <span class="n">{{ c.n }}</span>
+                  </div>
+                </sc-for>
+                <span class="vermas">Ver más…</span>
+
+                <div class="fgroup" style="margin-top:22px;">Fecha</div>
+                <input class="fld" type="date" aria-label="Selecciona fecha">
+                <div class="helper" style="margin-top:6px;">Selecciona fecha</div>
+              </div>
+            </sc-if>
+          </aside>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;">
+              <h2 style="font-size:22px;font-weight:800;margin:0;color:var(--ink);">102 actividades en Metropolitana</h2>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input class="fld" style="width:auto;min-width:200px;" placeholder="Buscar…">
+                <select class="fld" style="width:auto;"><option>Fecha más próxima</option><option>Más cercanas a mí</option><option>Recién publicadas</option></select>
+              </div>
+            </div>
+            <div class="helper" style="margin-bottom:22px;">Ordenadas por fecha más próxima</div>
+
+            <div class="cards" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <sc-for list="{{ actividades }}" as="a" hint-placeholder-count="4">
+                <div class="card actcard" onClick="{{ goFicha }}">
+                  <img src="{{ a.img }}" alt="" aria-hidden="true" style="width:100%;height:168px;object-fit:cover;display:block;background:var(--naranjo-100);">
+                  <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1;">
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      <span class="tag tag-naranjo">Actividades</span>
+                      <span class="tag">{{ a.publico }}</span>
+                      <sc-if value="{{ a.accesible }}" hint-placeholder-val="{{ true }}">
+                        <span class="tag tag-turquesa">Accesible</span>
+                      </sc-if>
+                    </div>
+                    <div>
+                      <div style="font-family:var(--font-title);font-size:20px;font-weight:800;line-height:1.25;color:var(--ink);margin-bottom:6px;text-wrap:pretty;">{{ a.org }}</div>
+                      <div style="font-size:14.5px;color:var(--gris);display:flex;align-items:center;gap:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        {{ a.comuna }}
+                        <span style="width:4px;height:4px;border-radius:999px;background:#cfd2d5;"></span>
+                        {{ a.fecha }}
+                      </div>
+                    </div>
+                    <div style="margin-top:auto;padding-top:4px;">
+                      <span class="btn btn-outline btn-sm">Ver actividad</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:34px;">
+              <div class="pg">‹</div>
+              <div class="pg on">1</div>
+              <div class="pg">2</div>
+              <div class="pg">3</div>
+              <span style="color:#b7babe;padding:0 4px;">…</span>
+              <div class="pg">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 2 — FICHA ══ -->
+    <sc-if value="{{ isFicha }}" hint-placeholder-val="{{ false }}">
+      <div class="rise">
+        <div style="position:relative;height:280px;overflow:hidden;">
+          <img src="uploads/dps_banner_2560x1080_010726.jpg" alt="Imagen de portada de la actividad" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div style="max-width:1180px;margin:0 auto;padding:28px 32px 96px;">
+          <div class="crumb" style="margin-bottom:22px;"><a href="index.html">Inicio</a> → <a href="#" onClick="{{ goCatalogo }}">Actividades</a> → Cruz Roja Chile</div>
+
+          <div class="fichagrid" style="display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start;">
+            <div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;">
+                <span class="tag tag-naranjo">Actividades</span>
+                <span class="tag">Personas mayores</span>
+                <span class="tag">Presencial</span>
+                <span class="tag tag-turquesa">Al aire libre</span>
+              </div>
+              <div style="font-size:15px;font-weight:600;color:var(--naranjo-600);margin-bottom:8px;">Cruz Roja Chile</div>
+              <h1 style="font-size:44px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0 0 18px;color:var(--ink);max-width:22ch;text-wrap:pretty;">Jornada de acompañamiento a personas mayores</h1>
+              <p style="font-size:17.5px;line-height:1.68;color:var(--gris);margin:0 0 34px;max-width:58ch;text-wrap:pretty;">Únete a una jornada de acompañamiento y actividades recreativas junto a personas mayores del centro comunitario. No se requiere experiencia previa.</p>
+
+              <h2 style="font-size:24px;font-weight:800;margin:0 0 14px;color:var(--ink);">¿Qué haremos?</h2>
+              <div style="display:flex;flex-direction:column;gap:11px;max-width:58ch;">
+                <sc-for list="{{ haremos }}" as="h" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:flex-start;gap:11px;font-size:16px;line-height:1.6;color:var(--gris-700);">
+                    <span style="flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--naranjo-100);color:var(--naranjo-600);margin-top:2px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                    </span>
+                    {{ h }}
+                  </div>
+                </sc-for>
+              </div>
+
+              <div class="card" style="padding:24px;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;">
+                <sc-for list="{{ datos }}" as="d" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:flex-start;gap:12px;">
+                    <span style="flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--gris-100);color:var(--teal);">{{ d.icono }}</span>
+                    <div>
+                      <div class="helper" style="font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:11px;color:#a9adb2;margin-bottom:2px;">{{ d.label }}</div>
+                      <div style="font-size:15.5px;font-weight:600;color:var(--ink);">{{ d.valor }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <span style="font-size:14.5px;font-weight:600;color:var(--gris-700);">Compartir esta actividad</span>
+                <div style="display:flex;gap:9px;">
+                  <sc-for list="{{ compartir }}" as="c" hint-placeholder-count="4">
+                    <div class="icon-btn" style="width:40px;height:40px;" aria-label="{{ c.label }}" title="{{ c.label }}">{{ c.icono }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <aside class="card" style="padding:28px 26px;position:sticky;top:96px;">
+              <h2 style="font-size:23px;font-weight:800;line-height:1.2;margin:0 0 8px;color:var(--ink);">Registrarme para esta actividad</h2>
+              <p class="helper" style="margin:0 0 22px;">Se requiere inscripción para asistir a esta actividad.</p>
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <label class="lbl">Nombre completo *
+                  <input class="fld" placeholder="Tu nombre y apellido">
+                </label>
+                <label class="lbl">Correo electrónico *
+                  <input class="fld" type="email" placeholder="tucorreo@ejemplo.cl">
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14.5px;color:var(--ink);">
+                  <input type="checkbox" style="width:18px;height:18px;accent-color:var(--naranjo);margin-top:1px;">
+                  Declaro que soy mayor de edad
+                </label>
+                <div class="btn btn-primary" onClick="{{ goConfirmacion }}">Registrarme →</div>
+                <div class="helper" style="text-align:center;">Recibirás un correo con todos los detalles de la actividad.</div>
+              </div>
+              <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--linea);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="font-family:var(--font-title);font-size:26px;font-weight:800;line-height:1;color:var(--naranjo);font-variant-numeric:tabular-nums;">62</div>
+                  <div class="helper">cupos disponibles de 80</div>
+                </div>
+                <div class="btn btn-outline btn-sm" onClick="{{ goCatalogo }}">Volver al catálogo</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══ PANTALLA 3 — CONFIRMACIÓN ══ -->
+    <sc-if value="{{ isConfirmacion }}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="max-width:860px;margin:0 auto;padding:60px 32px 110px;">
+        <div style="text-align:center;margin-bottom:40px;">
+          <span style="display:grid;place-items:center;width:64px;height:64px;border-radius:999px;background:#eaf6f5;color:var(--turquesa);margin:0 auto 20px;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          <h1 style="font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;color:var(--ink);text-wrap:pretty;">¡Ya eres parte del Día del Patrimonio Social!</h1>
+          <p style="font-size:17.5px;line-height:1.65;color:var(--gris);margin:0 auto;max-width:44ch;text-wrap:pretty;">Gracias por sumarte al movimiento. En breve recibirás un correo con todos los detalles.</p>
+        </div>
+
+        <div class="card" style="padding:26px 28px;margin-bottom:20px;">
+          <div class="fgroup" style="margin-bottom:12px;">Tu actividad</div>
+          <div style="font-family:var(--font-title);font-size:24px;font-weight:800;line-height:1.25;color:var(--ink);margin-bottom:14px;text-wrap:pretty;">Cruz Roja Chile — Donación de sangre Ñuñoa</div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--gris-700);">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg>
+              Sáb 26 jul · 09:00–13:00
+            </span>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Ñuñoa
+            </span>
+            <span class="btn btn-outline btn-sm" style="margin-left:auto;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M12 3v13"></path><path d="m8 7 4-4 4 4"></path></svg>
+              Compartir
+            </span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:28px;">
+          <h2 style="font-size:24px;font-weight:800;line-height:1.25;margin:0 0 6px;color:var(--ink);text-wrap:pretty;">Ayúdanos a que más personas conozcan el movimiento</h2>
+          <p class="helper" style="margin:0 0 22px;">Vista previa — imagen descargable</p>
+          <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;">
+            <img src="uploads/dps_elementos_1080x1080_010726_ronda.png" alt="Vista previa de la imagen para redes sociales" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:1px solid var(--linea);background:var(--naranjo-100);">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div>
+                <div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:8px;">Imagen lista para tus redes sociales.</div>
+                <div class="btn btn-primary btn-sm">Descargar imagen</div>
+              </div>
+              <div style="height:1px;background:var(--linea);"></div>
+              <div>
+                <div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:8px;">Kit de difusión: imágenes, stickers y textos.</div>
+                <div class="btn btn-outline btn-sm">Descargar kit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:34px;">
+          <span style="font-size:16.5px;font-weight:600;color:var(--naranjo);cursor:pointer;" onClick="{{ goCatalogo }}">Explora más actividades del Día del Patrimonio Social →</span>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="background:#fff;border-top:1px solid var(--linea);margin-top:auto;">
+    <div style="max-width:1180px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+      <img src="uploads/logo-cos-color.png" alt="Comunidad de Organizaciones Solidarias" style="height:44px;width:auto;object-fit:contain;">
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--gris);">
+        <a href="#">Política de privacidad</a>
+        <span>diadelpatrimoniosocial@comunidad-org.cl</span>
+        <span>@diadelpatrimoniosocial</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const REGIONES = [["Metropolitana", 102], ["Valparaíso", 34], ["Biobío", 22]];
+const TEMAS = ["Educación y formación", "Salud", "Bienestar", "Arte, cultura y oficios", "Deporte, recreación y actividad física"];
+const FORMATOS = ["Presencial", "Online", "Híbrido"];
+const COMUNAS = [["Ñuñoa", 24], ["Santiago", 19], ["Providencia", 15], ["Recoleta", 11]];
+
+const ACTIVIDADES = [
+  { org: "Cruz Roja Chile", publico: "Personas mayores", accesible: true, comuna: "Ñuñoa", fecha: "26 jul", img: "uploads/dps_elementos_1080x1080_010726_marchamayores.png" },
+  { org: "Municipalidad La Reina", publico: "Familias", accesible: false, extra: "Niñas y niños", comuna: "La Reina", fecha: "27 jul", img: "uploads/dps_elementos_1080x1080_010726_bicicletada.png" },
+  { org: "Fundación Junto al Barrio", publico: "Familias", accesible: true, comuna: "Recoleta", fecha: "28 jul", img: "uploads/dps_elementos_1080x1080_010726_limpieza.png" },
+  { org: "Museo de la Memoria", publico: "Público general", accesible: true, comuna: "Yungay", fecha: "29 jul", img: "uploads/dps_elementos_1080x1080_010726_ronda.png" },
+];
+
+const HAREMOS = [
+  "Conversaciones y talleres de memoria junto a las personas mayores del centro comunitario.",
+  "Actividades recreativas y juegos intergeneracionales al aire libre.",
+  "Preparación y once compartida al cierre de la jornada.",
+  "Inducción breve al llegar: no se requiere experiencia previa.",
+];
+
+const PASOS = [["1", "Home", "home"], ["2", "Catálogo", "catalogo"], ["3", "Ficha", "ficha"], ["4", "Registro", "ficha"], ["5", "Confirmación", "confirmacion"]];
+
+const ic = (d, extra) => React.createElement("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" },
+  d.map((p, i) => React.createElement("path", { key: i, d: p })), extra || null);
+
+class Component extends DCLogic {
+  state = { vista: "catalogo", mas: true, region: 0, temas: [], formatos: [], comunas: [] };
+
+  ir(v) { return () => { this.setState({ vista: v }); window.scrollTo(0, 0); }; }
+  tog(key, i) {
+    return () => this.setState(s => ({ [key]: s[key].includes(i) ? s[key].filter(x => x !== i) : s[key].concat(i) }));
+  }
+  multi(list, key) {
+    return list.map((label, i) => ({ label, cls: this.state[key].includes(i) ? "filtro on" : "filtro", go: this.tog(key, i) }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const orden = { catalogo: 2, ficha: 3, confirmacion: 5 }[s.vista];
+
+    return {
+      isCatalogo: s.vista === "catalogo", isFicha: s.vista === "ficha", isConfirmacion: s.vista === "confirmacion",
+      goCatalogo: this.ir("catalogo"), goFicha: this.ir("ficha"), goConfirmacion: this.ir("confirmacion"),
+
+      pasos: PASOS.map(([num, label, destino], i) => {
+        const n = i + 1;
+        const estado = n === orden ? "step on" : n < orden ? "step done" : "step";
+        return { num, label, cls: estado, go: destino === "home" ? null : this.ir(destino) };
+      }),
+
+      regiones: REGIONES.map(([label, n], i) => ({
+        label, n, cls: s.region === i ? "filtro on" : "filtro", go: () => this.setState({ region: i }),
+      })),
+      temas: this.multi(TEMAS, "temas"),
+      formatos: this.multi(FORMATOS, "formatos"),
+      comunas: COMUNAS.map(([label, n], i) => ({
+        label, n, cls: s.comunas.includes(i) ? "filtro on" : "filtro", go: this.tog("comunas", i),
+      })),
+      mas: s.mas, masRot: s.mas ? "180deg" : "0deg",
+      toggleMas: () => this.setState(st => ({ mas: !st.mas })),
+
+      actividades: ACTIVIDADES,
+      haremos: HAREMOS,
+
+      datos: [
+        { label: "Dirección", valor: "Av. Irarrázaval 1234, Ñuñoa", icono: ic(["M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"], React.createElement("circle", { cx: 12, cy: 10, r: 3 })) },
+        { label: "Fecha", valor: "Sábado 26 de julio, 2026", icono: ic(["M3 10h18", "M8 2v4", "M16 2v4"], React.createElement("rect", { x: 3, y: 4, width: 18, height: 17, rx: 2.5 })) },
+        { label: "Horario", valor: "09:00 – 13:00 hrs", icono: ic(["M12 7v5l3.5 2"], React.createElement("circle", { cx: 12, cy: 12, r: 9 })) },
+        { label: "Capacidad", valor: "80 cupos", icono: ic(["M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M22 20v-2a4 4 0 0 0-3-3.9"], React.createElement("circle", { cx: 9.5, cy: 7, r: 3.5 })) },
+      ],
+
+      compartir: [
+        { label: "Compartir en WhatsApp", icono: ic(["M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.6A8.4 8.4 0 1 1 21 11.5z"]) },
+        { label: "Compartir en Instagram", icono: ic(["M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", "M17.5 6.5h.01"], React.createElement("rect", { x: 2, y: 2, width: 20, height: 20, rx: 5 })) },
+        { label: "Compartir por correo", icono: ic(["m3 7 9 6 9-6"], React.createElement("rect", { x: 3, y: 5, width: 18, height: 14, rx: 2.5 })) },
+        { label: "Copiar enlace", icono: ic(["M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1", "M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"]) },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
